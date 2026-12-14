@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundWave — Музыкальный сервис</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Боковая навигация (Sidebar) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="brand-icon">🎵</span>
+        <span class="brand-name">SoundWave</span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Основная навигация">
+        <button type="button" class="nav-item active" data-section="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Главная</span>
+        </button>
+        <button type="button" class="nav-item" data-section="my-music">
+          <span class="nav-icon">🎧</span>
+          <span class="nav-text">Моя музыка</span>
+        </button>
+        <button type="button" class="nav-item" data-section="playlists">
+          <span class="nav-icon">📑</span>
+          <span class="nav-text">Плейлисты</span>
+        </button>
+        <button type="button" class="nav-item" data-section="albums">
+          <span class="nav-icon">💿</span>
+          <span class="nav-text">Альбомы</span>
+        </button>
+        <button type="button" class="nav-item" data-section="artists">
+          <span class="nav-icon">🎤</span>
+          <span class="nav-text">Исполнители</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__playlists">
+        <p class="sidebar__subtitle">Ваши подборки</p>
+        <ul class="sidebar__list">
+          <li>Любимые треки</li>
+          <li> Спокойный вечер</li>
+          <li> Бодрый микс</li>
+          <li> Фокус и учеба</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Основная область -->
+    <div class="main-wrapper">
+      <!-- Шапка (Header) с ручным переключением Desktop / Mobile -->
+      <header class="header">
+        <div class="header__left">
+          <span class="header__mobile-logo">🎵 SoundWave</span>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Поиск треков, альбомов, исполнителей..." aria-label="Поиск">
+          </div>
+        </div>
+
+        <div class="header__controls">
+          <div class="view-switcher" role="group" aria-label="Переключение режима отображения">
+            <button type="button" class="view-btn active" data-view="desktop">Desktop</button>
+            <button type="button" class="view-btn" data-view="mobile">Mobile</button>
+          </div>
+          <div class="user-badge" title="Профиль">Ю</div>
+        </div>
+      </header>
+
+      <!-- Контент страницы -->
+      <main class="content">
+        <!-- Hero-баннер -->
+        <section class="hero">
+          <img src="images/hero-banner.jpg" alt="Музыкальный баннер" class="hero__bg">
+          <div class="hero__overlay">
+            <div class="hero__text">
+              <span class="hero__tag">Подборка дня</span>
+              <h1>Музыка вдохновляет каждый день</h1>
+              <p>Самые крутые песенки</p>
+              <button type="button" class="btn-primary" id="heroPlayBtn">▶ Слушать сейчас</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Секция 1: Подборки альбомов (Новые релизы) -->
+        <section class="section" id="sec-albums">
+          <div class="section__header">
+            <h2>Новые релизы</h2>
+            <span class="section__more">Смотреть все →</span>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card" data-track-title="Закат в Майами" data-track-artist="Neon Horizon" data-track-cover="images/album-1.jpg">
+              <div class="card__media">
+                <img src="images/album-1.jpg" alt="Обложка альбома Закат в Майами">
+                <span class="card__badge">NEW</span>
+                <button type="button" class="card__play" aria-label="Включить альбом">▶</button>
+              </div>
+              <h3 class="card__title">Закат в Майами</h3>
+              <p class="card__subtitle">Neon Horizon</p>
+              <span class="card__meta">Альбом • 2026</span>
+            </article>
+
+            <article class="card" data-track-title="Цифровой рассвет" data-track-artist="Aero Pulse" data-track-cover="images/album-2.jpg">
+              <div class="card__media">
+                <img src="images/album-2.jpg" alt="Обложка альбома Цифровой рассвет">
+                <span class="card__badge">ХИТ</span>
+                <button type="button" class="card__play" aria-label="Включить альбом">▶</button>
+              </div>
+              <h3 class="card__title">Цифровой рассвет</h3>
+              <p class="card__subtitle">Aero Pulse</p>
+              <span class="card__meta">Альбом • 2026</span>
+            </article>
+
+            <article class="card" data-track-title="Holographic Tape" data-track-artist="Fennanee" data-track-cover="images/album-3.jpg">
+              <div class="card__media">
+                <img src="images/album-3.jpg" alt="Обложка альбома Holographic Tape">
+                <button type="button" class="card__play" aria-label="Включить альбом">▶</button>
+              </div>
+              <h3 class="card__title">Holographic Tape</h3>
+              <p class="card__subtitle">Fennanee</p>
+              <span class="card__meta">Альбом • 2026</span>
+            </article>
+
+            <article class="card" data-track-title="Вечерний винил" data-track-artist="Our Evening's" data-track-cover="images/album-4.jpg">
+              <div class="card__media">
+                <img src="images/album-4.jpg" alt="Обложка альбома Вечерний винил">
+                <button type="button" class="card__play" aria-label="Включить альбом">▶</button>
+              </div>
+              <h3 class="card__title">Вечерний винил</h3>
+              <p class="card__subtitle">Our Evening's</p>
+              <span class="card__meta">Альбом • 2026</span>
+            </article>
+          </div>
+        </section>
+        <!-- Секция 2: Плейлисты (визуально отделённая секция) -->
+        <section class="section section--playlists" id="sec-playlists">
+          <div class="section__header">
+            <h2>Популярные плейлисты</h2>
+            <span class="section__more">Все плейлисты →</span>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card card--playlist" data-track-title="Добрые песни" data-track-artist="Плейлист редакции" data-track-cover="images/playlist-1.jpg">
+              <div class="card__media">
+                <img src="images/playlist-1.jpg" alt="Плейлист Добрые песни">
+                <span class="card__badge card__badge--accent">ТОП</span>
+                <button type="button" class="card__play" aria-label="Включить плейлист">▶</button>
+              </div>
+              <h3 class="card__title">Добрые песни</h3>
+              <p class="card__subtitle">Тёплое настроение на весь день</p>
+              <span class="card__meta">32 трека</span>
+            </article>
+
+            <article class="card card--playlist" data-track-title="Спокойные песни" data-track-artist="Плейлист редакции" data-track-cover="images/playlist-2.jpg">
+              <div class="card__media">
+                <img src="images/playlist-2.jpg" alt="Плейлист Спокойные песни">
+                <button type="button" class="card__play" aria-label="Включить плейлист">▶</button>
+              </div>
+              <h3 class="card__title">Спокойные песни</h3>
+              <p class="card__subtitle">Лёгкий чилл и отдых</p>
+              <span class="card__meta">45 треков</span>
+            </article>
+
+            <article class="card card--playlist" data-track-title="Песни для умных" data-track-artist="Плейлист редакции" data-track-cover="images/playlist-3.jpg">
+              <div class="card__media">
+                <img src="images/playlist-3.jpg" alt="Плейлист Песни для умных">
+                <button type="button" class="card__play" aria-label="Включить плейлист">▶</button>
+              </div>
+              <h3 class="card__title">Песни для умных</h3>
+              <p class="card__subtitle">Фокус для учёбы и кода</p>
+              <span class="card__meta">28 треков</span>
+            </article>
+
+            <article class="card card--playlist" data-track-title="Дабстеп ремиксы" data-track-artist="Плейлист редакции" data-track-cover="images/playlist-4.jpg">
+              <div class="card__media">
+                <img src="images/playlist-4.jpg" alt="Плейлист Дабстеп ремиксы">
+                <span class="card__badge">BASS</span>
+                <button type="button" class="card__play" aria-label="Включить плейлист">▶</button>
+              </div>
+              <h3 class="card__title">Дабстеп ремиксы</h3>
+              <p class="card__subtitle">Мощный заряд энергии</p>
+              <span class="card__meta">50 треков</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Секция 3: Рекомендации для вас + баннер Premium -->
+        <section class="section" id="sec-tracks">
+          <div class="section__header">
+            <h2>Рекомендации для вас</h2>
+          </div>
+
+          <div class="recommendations-grid">
+            <div class="track-list">
+              <div class="track-row active-track" data-track-title="Цифровой звук" data-track-artist="Melody MD" data-track-cover="images/track-1.jpg" data-track-time="3:24">
+                <img src="images/track-1.jpg" alt="Трек Цифровой звук" class="track-row__cover">
+                <div class="track-row__info">
+                  <span class="track-row__title">Цифровой звук</span>
+                  <span class="track-row__artist">Melody MD</span>
+                </div>
+                <span class="track-row__duration">3:24</span>
+                <button type="button" class="track-row__like" aria-label="Добавить в избранное">♡</button>
+              </div>
+
+              <div class="track-row" data-track-title="Ночной акустик" data-track-artist="Хомяк Бит" data-track-cover="images/track-2.jpg" data-track-time="2:48">
+                <img src="images/track-2.jpg" alt="Трек Ночной акустик" class="track-row__cover">
+                <div class="track-row__info">
+                  <span class="track-row__title">Ночной акустик</span>
+                  <span class="track-row__artist">Хомяк Бит</span>
+                </div>
+                <span class="track-row__duration">2:48</span>
+                <button type="button" class="track-row__like" aria-label="Добавить в избранное">♡</button>
+              </div>
+
+              <div class="track-row" data-track-title="Розовый неон" data-track-artist="Y2K Wave" data-track-cover="images/track-3.jpg" data-track-time="3:15">
+                <img src="images/track-3.jpg" alt="Трек Розовый неон" class="track-row__cover">
+                <div class="track-row__info">
+                  <span class="track-row__title">Розовый неон</span>
+                  <span class="track-row__artist">Y2K Wave</span>
+                </div>
+                <span class="track-row__duration">3:15</span>
+                <button type="button" class="track-row__like" aria-label="Добавить в избранное">♡</button>
+              </div>
+
+              <div class="track-row" data-track-title="Соло на ударных" data-track-artist="DJ Ёж" data-track-cover="images/track-4.jpg" data-track-time="4:02">
+                <img src="images/track-4.jpg" alt="Трек Соло на ударных" class="track-row__cover">
+                <div class="track-row__info">
+                  <span class="track-row__title">Соло на ударных</span>
+                  <span class="track-row__artist">DJ Ёж</span>
+                </div>
+                <span class="track-row__duration">4:02</span>
+                <button type="button" class="track-row__like" aria-label="Добавить в избранное">♡</button>
+              </div>
+            </div>
+
+            <aside class="promo-banner">
+              <div class="promo-banner__icon">👑</div>
+              <h3>Ваша музыка всегда рядом</h3>
+              <p>Оформите Premium и слушайте треки без ограничений и рекламы в высоком качестве.</p>
+              <button type="button" class="btn-promo" id="openTariffBtn">Подключить Premium</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Подвал (Footer на Flexbox по методичке) -->
+        <footer class="site-footer">
+          <div class="site-footer__links">
+            <a href="#sec-albums">Новые релизы</a>
+            <a href="#sec-playlists">Плейлисты</a>
+            <a href="#sec-tracks">Рекомендации</a>
+            <button type="button" class="link-btn" id="openTariffFooter">Тарифный план</button>
+          </div>
+          <div class="site-footer__social">
+            <span>VK</span>
+            <span>TG</span>
+            <span>YT</span>
+          </div>
+          <p class="site-footer__copy">© 2026 SoundWave. Все права защищены.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Модальное окно тарифного плана (Desktop / Mobile) -->
+  <div class="tariff-modal" id="tariffModal" hidden>
+    <div class="tariff-modal__box">
+      <div class="tariff-modal__top">
+        <h3>Тарифный план SoundWave Premium</h3>
+        <button type="button" class="tariff-modal__close" id="closeTariffBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="tariff-cards">
+        <div class="tariff-card">
+          <h4>Базовый (Бесплатно)</h4>
+          <p class="tariff-price">0 ₽ / мес</p>
+          <ul>
+            <li>Доступ к каталогу с рекламой</li>
+            <li>Стандартное качество звука</li>
+          </ul>
+        </div>
+        <div class="tariff-card tariff-card--pro">
+          <h4>Premium</h4>
+          <p class="tariff-price">199 ₽ / мес</p>
+          <ul>
+            <li>Музыка без рекламы и ограничений</li>
+            <li>Высокое качество звука (Lossless)</li>
+            <li>Офлайн-режим в мобильном приложении</li>
+          </ul>
+          <button type="button" class="btn-primary" id="confirmTariffBtn">Оформить подписку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижний фиксированный музыкальный плеер -->
+  <div class="player" role="region" aria-label="Музыкальный плеер">
+    <div class="player__track">
+      <img src="images/track-1.jpg" alt="Текущий трек" class="player__cover" id="playerCover">
+      <div class="player__meta">
+        <div class="player__title" id="playerTitle">Цифровой звук</div>
+        <div class="player__artist" id="playerArtist">Melody MD</div>
+      </div>
+    </div>
+
+    <div class="player__center">
+      <div class="player__buttons">
+        <button type="button" class="player__btn" id="prevBtn" aria-label="Предыдущий трек">⏮</button>
+        <button type="button" class="player__btn player__btn--play" id="playPauseBtn" aria-label="Воспроизвести или пауза">▶</button>
+        <button type="button" class="player__btn" id="nextBtn" aria-label="Следующий трек">⏭</button>
+      </div>
+      <div class="player__progress-wrap">
+        <span class="player__time">1:12</span>
+        <div class="player__progress-bar">
+          <div class="player__progress-fill"></div>
+        </div>
+        <span class="player__time" id="totalTime">3:24</span>
+      </div>
+    </div>
+
+    <div class="player__extra">
+      <button type="button" class="player__btn" id="playerLikeBtn" aria-label="Лайк текущего трека">♡</button>
+      <div class="player__volume">
+        <span>🔊</span>
+        <div class="volume-bar">
+          <div class="volume-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
