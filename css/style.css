@@ -307,12 +307,8 @@ a {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  position: sticky;
-  top: 0;
-  background: var(--bg-main);
-  z-index: 50;
-  padding: 12px 0;
 }
+
 
 }
 
